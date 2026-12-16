@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>외국인을 위한 범죄예방 가이드 | 대구경찰청</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Noto Sans",Arial,sans-serif;background:#fff;color:#222;min-height:100vh}
+.container{width:100%;max-width:650px;margin:0 auto;padding:24px 18px 40px}
+.header{text-align:center;margin-bottom:28px}
+.agency{font-size:15px;font-weight:700;color:#164b8f;margin-bottom:12px;line-height:1.45}
+.agency-en{font-size:12px;font-weight:500;color:#687386}
+.title{font-size:27px;font-weight:800;line-height:1.35;color:#172b4d;margin-bottom:10px;word-break:keep-all}
+.subtitle{font-size:15px;line-height:1.6;color:#687386;word-break:keep-all}
+.language-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.language-button{display:flex;align-items:center;justify-content:center;min-height:68px;padding:11px 8px;background:#eaf6ff;border:1px solid #b8dcf5;border-radius:14px;text-decoration:none;color:#202938;font-size:16px;font-weight:700;text-align:center;line-height:1.25;box-shadow:0 2px 8px rgba(0,0,0,.035);transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.language-button:hover{transform:translateY(-2px);border-color:#8baed9;box-shadow:0 5px 13px rgba(0,0,0,.08)}
+.language-button:active{transform:scale(.98)}
+.language-content{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.native-name{font-size:16px;font-weight:700}
+.english-name{font-size:11px;font-weight:500;color:#828b98}
+.rtl{direction:rtl}
+.footer-logo{margin-top:30px;padding-top:8px;text-align:center}
+
+@media(max-width:380px){.container{padding-left:13px;padding-right:13px}.language-grid{gap:8px}.language-button{min-height:65px;padding:8px 5px}.native-name{font-size:14px}.title{font-size:24px}}
+
+.language-button{position:relative;cursor:pointer;font-family:inherit;width:100%;padding-right:25px;overflow-wrap:anywhere}
+.language-button:focus-visible,.action:focus-visible,input:focus-visible{outline:3px solid #e5a62d;outline-offset:3px}
+.language-button[aria-pressed="true"]{background:#1769aa;border-color:#1769aa;color:white}
+.language-button[aria-pressed="true"] .english-name{color:#e4f0ff}
+.play-icon{position:absolute;right:9px;font-size:10px;color:#1769aa}.language-button[aria-pressed="true"] .play-icon{color:white}
+.english-name{color:#586878}.language-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.player-panel{margin:0 0 20px;padding:12px;border:1px solid #b8dcf5;border-radius:16px;background:#f5faff;scroll-margin-top:10px}
+.player-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 10px;color:#172b4d;font-size:16px}
+.video-wrap{aspect-ratio:16/9;background:#111c2a;border-radius:10px;overflow:hidden}.video-wrap iframe{width:100%;height:100%;border:0;display:block}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.action{display:inline-flex;align-items:center;justify-content:center;min-height:40px;border:1px solid #b8dcf5;border-radius:9px;background:white;color:#164b8f;padding:8px 12px;text-decoration:none;cursor:pointer;font-size:13px;font-weight:600;font-family:inherit}
+.primary{background:#1769aa;color:white;border-color:#1769aa}.actions{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.actions .action{width:100%;min-height:52px;text-align:center;flex-direction:column;gap:3px;padding:8px 4px;line-height:1.35;overflow-wrap:anywhere}.actions .action span:last-child{font-size:12px;font-weight:500}.web-link{background:#fff;color:#164b8f}.actions .primary{background:#1769aa;color:#fff}@media(max-width:340px){.actions .action{font-size:12px}.actions .action span:last-child{font-size:11px}}.footer-logo p{font-size:12px;color:#687386;margin-top:9px;line-height:1.6}
+[hidden]{display:none!important}.footer-emergency{font-weight:700;color:#164b8f!important}
+@media(max-width:380px){.language-button{padding-right:20px}.play-icon{right:5px}}
+
+
+</style></head>
+<body><main class="container">
+<header class="header"><div class="agency">대구경찰청<br><span class="agency-en">Daegu Metropolitan Police Agency</span></div><h1 class="title">외국인을 위한 범죄예방 가이드</h1><p class="subtitle">Crime Prevention Guide for Foreign Residents</p></header>
+<section class="player-panel" id="player-panel" hidden aria-label="YouTube video"><div class="player-heading"><strong id="selected-language"></strong><button class="action" id="close-player" type="button" aria-label="Close video">닫기 / Close</button></div><div class="video-wrap" id="video-wrap"></div><div class="actions"><a class="action web-link" id="watch-link" href="https://www.youtube.com/watch?v=E9ueaYmCa5w" target="_blank" rel="noopener noreferrer"><span id="watch-label" lang="ko" dir="auto">유튜브 웹에서 열기</span><span lang="en">YouTube Web</span></a></div></section>
+<section class="language-grid" aria-label="Select language">
+<button type="button" class="language-button" data-lang="ko" aria-pressed="false"><span class="language-content"><span class="native-name" lang="ko" dir="auto">한국어</span><span class="english-name">Korean</span></span><span class="play-icon" aria-hidden="true">▶</span></button>
+<button type="button" class="language-button" data-lang="en" aria-pressed="false"><span class="language-content"><span class="native-name" lang="en" dir="auto">English</span><span class="english-name">English</span></span><span class="play-icon" aria-hidden="true">▶</span></button>
+<button type="button" class="language-button" data-lang="zh-Hans" aria-pressed="false"><span class="language-content"><span class="native-name" lang="zh-Hans" dir="auto">中文</span><span class="english-name">Chinese</span></span><span class="play-icon" aria-hidden="true">▶</span></button>
+<button type="button" class="language-button" data-lang="ja" aria-pressed="false"><span class="language-content"><span class="native-name" lang="ja" dir="auto">日本語</span><span class="english-name">Japanese</span></span><span class="play-icon" aria-hidden="true">▶</span></button>
+<button type="button" class="language-button" data-lang="vi" aria-pressed="false"><span class="language-content"><span class="native-name" lang="vi" dir="auto">Tiếng Việt</span><span class="english-name">Vietnamese</span></span><span class="play-icon" aria-hidden="true">▶</span></button>
+<button type="button" class="language-button" data-lang="th" aria-pressed="false"><span class="language-content"><span class="native-name" lang="th" dir="auto">ไทย</span><span class="english-name">Thai</span></span><span class="play-icon" aria-hidden="true">▶</span></button>
+<button type="button" class="language-button" data-lang="fil" aria-pressed="false"><span class="language-content"><span class="native-name" lang="fil" dir="auto">Filipino / Tagalog</span><span class="english-name">Filipino</span></span><span class="play-icon" aria-hidden="true">▶</span></button>
+<button type="button" class="language-button" data-lang="id" aria-pressed="false"><span class="language-content"><span class="native-name" lang="id" dir="auto">Bahasa Indonesia</span><span class="english-name">Indonesian</span></span><span class="play-icon" aria-hidden="true">▶</span></button>
+<button type="button" class="language-button" data-lang="km" aria-pressed="false"><span class="language-content"><span class="native-name" lang="km" dir="auto">ភាសាខ្មែរ</span><span class="english-name">Khmer</span></span><span class="play-icon" aria-hidden="true">▶</span></button>
+<button type="button" class="language-button" data-lang="my" aria-pressed="false"><span class="language-content"><span class="native-name" lang="my" dir="auto">မြန်မာဘာသာ</span><span class="english-name">Burmese</span></span><span class="play-icon" aria-hidden="true">▶</span></button>
+<button type="button" class="language-button" data-lang="lo" aria-pressed="false"><span class="language-content"><span class="native-name" lang="lo" dir="auto">ພາສາລາວ</span><span class="english-name">Lao</span></span><span class="play-icon" aria-hidden="true">▶</span></button>
+<button type="button" class="language-button" data-lang="tet" aria-pressed="false"><span class="language-content"><span class="native-name" lang="tet" dir="auto">Tetun</span><span class="english-name">Tetum (Timor-Leste)</span></span><span class="play-icon" aria-hidden="true">▶</span></button>
+<button type="button" class="language-button" data-lang="hi" aria-pressed="false"><span class="language-content"><span class="native-name" lang="hi" dir="auto">हिन्दी</span><span class="english-name">Hindi</span></span><span class="play-icon" aria-hidden="true">▶</span></button>
+<button type="button" class="language-button" data-lang="ne" aria-pressed="false"><span class="language-content"><span class="native-name" lang="ne" dir="auto">नेपाली</span><span class="english-name">Nepali</span></span><span class="play-icon" aria-hidden="true">▶</span></button>
+<button type="button" class="language-button" data-lang="bn" aria-pressed="false"><span class="language-content"><span class="native-name" lang="bn" dir="auto">বাংলা</span><span class="english-name">Bengali</span></span><span class="play-icon" aria-hidden="true">▶</span></button>
+<button type="button" class="language-button" data-lang="ur" aria-pressed="false"><span class="language-content"><span class="native-name" lang="ur" dir="auto">اردو</span><span class="english-name">Urdu</span></span><span class="play-icon" aria-hidden="true">▶</span></button>
+<button type="button" class="language-button" data-lang="si" aria-pressed="false"><span class="language-content"><span class="native-name" lang="si" dir="auto">සිංහල</span><span class="english-name">Sinhala</span></span><span class="play-icon" aria-hidden="true">▶</span></button>
+<button type="button" class="language-button" data-lang="uz" aria-pressed="false"><span class="language-content"><span class="native-name" lang="uz" dir="auto">Oʻzbekcha</span><span class="english-name">Uzbek</span></span><span class="play-icon" aria-hidden="true">▶</span></button>
+<button type="button" class="language-button" data-lang="kk" aria-pressed="false"><span class="language-content"><span class="native-name" lang="kk" dir="auto">Қазақ тілі</span><span class="english-name">Kazakh</span></span><span class="play-icon" aria-hidden="true">▶</span></button>
+<button type="button" class="language-button" data-lang="ky" aria-pressed="false"><span class="language-content"><span class="native-name" lang="ky" dir="auto">Кыргызча</span><span class="english-name">Kyrgyz</span></span><span class="play-icon" aria-hidden="true">▶</span></button>
+<button type="button" class="language-button" data-lang="tg" aria-pressed="false"><span class="language-content"><span class="native-name" lang="tg" dir="auto">Тоҷикӣ</span><span class="english-name">Tajik</span></span><span class="play-icon" aria-hidden="true">▶</span></button>
+<button type="button" class="language-button" data-lang="mn" aria-pressed="false"><span class="language-content"><span class="native-name" lang="mn" dir="auto">Монгол</span><span class="english-name">Mongolian</span></span><span class="play-icon" aria-hidden="true">▶</span></button>
+<button type="button" class="language-button" data-lang="ru" aria-pressed="false"><span class="language-content"><span class="native-name" lang="ru" dir="auto">Русский</span><span class="english-name">Russian</span></span><span class="play-icon" aria-hidden="true">▶</span></button>
+<button type="button" class="language-button" data-lang="ar" aria-pressed="false"><span class="language-content"><span class="native-name" lang="ar" dir="auto">العربية</span><span class="english-name">Arabic</span></span><span class="play-icon" aria-hidden="true">▶</span></button>
+</section>
+<footer class="footer-logo"><p>대구경찰청 · Daegu Metropolitan Police Agency</p><p class="footer-emergency">범죄신고 · Police 112</p></footer>
+</main><script id="app-script">
+// 배포용 영상 ID. 영상 변경 시 아래 두 값만 교체하세요.
+const CONFIG = Object.freeze({main:"E9ueaYmCa5w",tetum:"uS1WqTVNh8c"});
+const $ = id => document.getElementById(id);
+const buttons = [...document.querySelectorAll('[data-lang]')];
+const WEB_LABELS = Object.freeze({
+  "ko": "유튜브 웹에서 열기",
+  "zh-Hans": "在 YouTube 网页版中打开",
+  "ja": "YouTube のウェブ版で開く",
+  "en": "Open on YouTube Web",
+  "vi": "Mở trên trang web YouTube",
+  "th": "เปิดบนเว็บไซต์ YouTube",
+  "fil": "Buksan sa website ng YouTube",
+  "id": "Buka di situs web YouTube",
+  "km": "បើកនៅលើគេហទំព័រ YouTube",
+  "my": "YouTube ဝက်ဘ်ဆိုက်တွင် ဖွင့်ရန်",
+  "lo": "ເປີດໃນເວັບໄຊ YouTube",
+  "tet": "Loke iha sítiu web YouTube",
+  "hi": "YouTube वेबसाइट पर खोलें",
+  "ne": "YouTube वेबसाइटमा खोल्नुहोस्",
+  "bn": "YouTube ওয়েবসাইটে খুলুন",
+  "ur": "YouTube ویب سائٹ پر کھولیں",
+  "si": "YouTube වෙබ් අඩවියෙන් විවෘත කරන්න",
+  "uz": "YouTube veb-saytida ochish",
+  "kk": "YouTube веб-сайтында ашу",
+  "ky": "YouTube веб-сайтында ачуу",
+  "tg": "Дар вебсайти YouTube кушодан",
+  "mn": "YouTube вебсайт дээр нээх",
+  "ru": "Открыть на сайте YouTube",
+  "ar": "فتح على موقع YouTube"
+});
+const captionSize = 2; // 기존 크게(Large) 설정으로 자동 적용
+let active = null;
+function applyCaptionSize(session, player){
+  if(active!==session || !session.adjustable || !player) return false;
+  try {
+    if(!player.getOptions('captions').includes('fontSize')) return false;
+    if(player.getOption('captions','fontSize')!==captionSize){
+      player.setOption('captions','fontSize',captionSize);
+    }
+    session.appliedSize=captionSize;
+    return true;
+  } catch(e){return false;}
+}
+function attachPlayer(session){
+  if(active!==session || !session.adjustable || session.player || !window.YT || typeof YT.Player!=='function') return;
+  try {
+    session.player=new YT.Player(session.iframe, {events:{
+      onReady:e=>{applyCaptionSize(session,e.target);},
+      onApiChange:e=>{applyCaptionSize(session,e.target);},
+      onStateChange:e=>{if(session.appliedSize!==captionSize) applyCaptionSize(session,e.target);}
+    }});
+  } catch(e){ /* API 제한 시 기본 자막 재생 유지 */ }
+}
+window.onYouTubeIframeAPIReady=function(){if(active) attachPlayer(active);};
+function stopPlayer(){
+  const old=active;
+  active=null;
+  if(old && old.player){try{old.player.destroy();}catch(e){}}
+  $('video-wrap').replaceChildren();
+}
+function play(button){
+  const code=button.dataset.lang, tet=code==='tet', id=tet?CONFIG.tetum:CONFIG.main;
+  const adjustable=!tet;
+  const name=button.querySelector('.native-name').textContent;
+  stopPlayer();
+  const params=new URLSearchParams({autoplay:'1',playsinline:'1'});
+  if(!tet){params.set('cc_load_policy','1');params.set('cc_lang_pref',code);}
+  if(adjustable){
+    params.set('enablejsapi','1');
+    if(location.protocol==='https:' || location.protocol==='http:') params.set('origin',location.origin);
+  }
+  const iframe=document.createElement('iframe');
+  iframe.title='Crime prevention video — '+name;iframe.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';
+  iframe.src='https://www.youtube-nocookie.com/embed/'+id+'?'+params.toString();
+  const session={iframe,adjustable,player:null,appliedSize:null};
+  active=session;
+  $('video-wrap').replaceChildren(iframe);
+  $('selected-language').textContent=name;
+  $('player-panel').hidden=false;
+  const watch=new URL('https://www.youtube.com/watch');
+  watch.searchParams.set('v',id);
+  if(!tet){watch.searchParams.set('cc_load_policy','1');watch.searchParams.set('cc_lang_pref',code);}
+  $('watch-link').href=watch.toString();
+  $('watch-label').textContent=WEB_LABELS[code] || WEB_LABELS.en;
+  $('watch-label').lang=code;
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  attachPlayer(session);
+  $('player-panel').scrollIntoView({behavior:'smooth',block:'start'});
+}
+buttons.forEach(button=>button.addEventListener('click',()=>play(button)));
+$('close-player').addEventListener('click',()=>{stopPlayer();$('player-panel').hidden=true;buttons.forEach(b=>b.setAttribute('aria-pressed','false'));document.querySelector('.language-grid').scrollIntoView({behavior:'smooth',block:'start'});});
+// 공식 IFrame Player API. API가 로드되지 않아도 기존 iframe 재생은 유지합니다.
+const apiScript=document.createElement('script');
+apiScript.src='https://www.youtube.com/iframe_api';apiScript.async=true;
+apiScript.onerror=()=>{ /* API 로드 실패 시 iframe 재생 유지 */ };
+document.head.appendChild(apiScript);
+</script></body></html>
